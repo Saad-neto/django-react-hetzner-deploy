@@ -1,0 +1,60 @@
+Olá! Vi seu projeto de Django + React na Hetzner Cloud.
+
+Tenho experiência prática gerenciando infraestrutura Hetzner com Docker e Portainer em produção. Trabalho com deploy de aplicações full-stack diariamente.
+
+🚀 MEU DIFERENCIAL: Preparei um boilerplate completo para demonstrar capacidade técnica:
+
+📦 Repositório: https://github.com/Saad-neto/django-react-hetzner-deploy
+
+✅ O QUE ESTÁ INCLUÍDO:
+
+• Backend: Django 5.0 + DRF com API REST funcional
+• Frontend: React 18 com interface de exemplo
+• Infraestrutura: Docker Compose + Nginx + PostgreSQL 16
+• Storage: Cloudflare R2 totalmente integrado
+• CI/CD: GitHub Actions configurado para deploy automático
+• SSL/HTTPS: Let's Encrypt pronto
+• Documentação: 4 guias completos (instalação, deploy, R2, manutenção)
+
+🎯 POR QUE ME ESCOLHER?
+
+1. Experiência REAL com Hetzner (gerencio servidores em produção)
+2. Código demonstrativo (você vê meu trabalho ANTES de contratar)
+3. Abordagem pragmática (infraestrutura simples e confiável)
+4. Sem over-engineering (exatamente o que vocês pedem)
+5. Documentação completa passo a passo
+
+📋 PROPOSTA:
+
+Valor: R$ 2.000,00
+Prazo: 7-10 dias úteis
+
+INCLUSO:
+• Configuração completa servidor Hetzner
+• Deploy Django + React funcional em produção
+• Integração Cloudflare R2
+• CI/CD com GitHub Actions
+• SSL/HTTPS configurado
+• Documentação detalhada
+• 30 dias de suporte pós-entrega
+
+🔧 METODOLOGIA:
+
+• Updates diários de progresso
+• Código versionado no Git
+• Comunicação transparente
+• Testes antes de cada deploy
+
+📝 PRÓXIMOS PASSOS:
+
+Se aprovar, inicio imediatamente. Preciso apenas:
+• Credenciais Hetzner (ou configuro em seu nome)
+• Repositório Git do projeto
+• Domínio a ser configurado
+
+💡 EXPLORE O REPOSITÓRIO acima para ver a qualidade do código e documentação que entrego. Isso é apenas uma demonstração - o projeto real será customizado para suas necessidades.
+
+Disponível para esclarecer qualquer dúvida!
+
+Atenciosamente,
+[Seu nome]
