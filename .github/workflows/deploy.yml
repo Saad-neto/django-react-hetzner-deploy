@@ -1,0 +1,79 @@
+name: Deploy to Hetzner
+
+on:
+  push:
+    branches:
+      - main
+      - production
+  workflow_dispatch:  # Permite executar manualmente
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to server
+        env:
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          PROJECT_PATH: ${{ secrets.PROJECT_PATH }}
+        run: |
+          ssh $SERVER_USER@$SERVER_IP << 'EOF'
+            set -e
+
+            # Navega para o diretório do projeto
+            cd ${{ secrets.PROJECT_PATH }}
+
+            # Pull das últimas alterações
+            git pull origin main
+
+            # Para os containers
+            docker-compose down
+
+            # Rebuild das imagens
+            docker-compose build --no-cache
+
+            # Inicia os containers
+            docker-compose up -d
+
+            # Aguarda o backend estar pronto
+            sleep 10
+
+            # Executa migrations
+            docker-compose exec -T backend python manage.py migrate
+
+            # Coleta arquivos estáticos
+            docker-compose exec -T backend python manage.py collectstatic --noinput
+
+            # Mostra status dos containers
+            docker-compose ps
+
+            echo "Deploy concluído com sucesso!"
+          EOF
+
+      - name: Health Check
+        run: |
+          sleep 15
+          curl -f http://${{ secrets.SERVER_IP }}/api/health/ || exit 1
+          echo "Health check passou!"
+
+      - name: Notify on success
+        if: success()
+        run: echo "Deploy realizado com sucesso!"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "Deploy falhou! Verifique os logs."
